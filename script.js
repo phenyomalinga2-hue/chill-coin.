@@ -1,0 +1,219 @@
+
+"use strict";
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const upload = document.getElementById("meme-upload");
+  const topText = document.getElementById("top-text");
+  const bottomText = document.getElementById("bottom-text");
+  const canvas = document.getElementById("meme-canvas");
+  const createButton = document.getElementById("create-meme");
+  const downloadButton = document.getElementById("download-meme");
+  const status = document.getElementById("meme-status");
+
+  // Check that all required HTML elements exist
+  if (
+    !upload || !topText || !bottomText ||
+    !canvas || !createButton ||
+    !downloadButton || !status
+  ) {
+    console.error("CHILL Meme Studio: Required HTML elements are missing.");
+    return;
+  }
+
+  const ctx = canvas.getContext("2d");
+
+  let memeImage = null;
+  let imageReady = false;
+
+  canvas.width = 800;
+  canvas.height = 600;
+
+  downloadButton.disabled = true;
+
+  // Draw an empty welcome screen
+  function drawWelcome() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#dff4ff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#17354b";
+    ctx.font = "bold 32px Arial";
+    ctx.fillText("🧊 CHILL MEME STUDIO", 400, 275);
+
+    ctx.font = "20px Arial";
+    ctx.fillText("Upload an image to get started!", 400, 325);
+  }
+
+  drawWelcome();
+
+  // Draw captions with automatic sizing and wrapping
+  function drawCaption(text, y, maxWidth) {
+    if (!text.trim()) return;
+
+    let fontSize = 48;
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = "#000000";
+    ctx.fillStyle = "#ffffff";
+
+    text = text.toUpperCase();
+
+    // Reduce font size for long captions
+    ctx.font = `900 ${fontSize}px Impact, Arial`;
+
+    while (
+      ctx.measureText(text).width > maxWidth &&
+      fontSize > 22
+    ) {
+      fontSize -= 2;
+      ctx.font = `900 ${fontSize}px Impact, Arial`;
+    }
+
+    ctx.strokeText(text, canvas.width / 2, y);
+    ctx.fillText(text, canvas.width / 2, y);
+  }
+
+  // Generate meme
+  function createMeme() {
+    if (!imageReady || !memeImage) {
+      status.textContent = "Please upload an image first!";
+      return;
+    }
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const scale = Math.max(
+      canvas.width / memeImage.width,
+      canvas.height / memeImage.height
+    );
+
+    const width = memeImage.width * scale;
+    const height = memeImage.height * scale;
+
+    const x = (canvas.width - width) / 2;
+    const y = (canvas.height - height) / 2;
+
+    // Draw image without stretching
+    ctx.drawImage(memeImage, x, y, width, height);
+
+    // Add captions
+    drawCaption(topText.value, 55, 740);
+    drawCaption(bottomText.value, 545, 740);
+
+    downloadButton.disabled = false;
+
+    status.textContent = "Your CHILL meme is ready! 😎";
+  }
+
+  // Handle image uploads
+  upload.addEventListener("change", function () {
+
+    const file = upload.files && upload.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      status.textContent = "Please upload a valid image.";
+      return;
+    }
+
+    if (file.size > 8 * 1024 * 1024) {
+      status.textContent = "Image is too large. Maximum size is 8 MB.";
+      return;
+    }
+
+    status.textContent = "Loading your image...";
+
+    const reader = new FileReader();
+
+    reader.onload = function (event) {
+
+      const image = new Image();
+
+      image.onload = function () {
+        memeImage = image;
+        imageReady = true;
+
+        createMeme();
+
+        status.textContent = "Image uploaded! Customize your captions.";
+      };
+
+      image.onerror = function () {
+        imageReady = false;
+        status.textContent = "Could not load this image. Try another.";
+      };
+
+      image.src = event.target.result;
+    };
+
+    reader.onerror = function () {
+      status.textContent = "Could not read your image.";
+    };
+
+    reader.readAsDataURL(file);
+
+  });
+
+  // Create button
+  createButton.addEventListener("click", createMeme);
+
+  // Update preview when captions change
+  topText.addEventListener("input", function () {
+    if (imageReady) createMeme();
+  });
+
+  bottomText.addEventListener("input", function () {
+    if (imageReady) createMeme();
+  });
+
+  // Download meme
+  downloadButton.addEventListener("click", function () {
+
+    if (!imageReady) {
+      status.textContent = "Create a meme before downloading.";
+      return;
+    }
+
+    try {
+      canvas.toBlob(function (blob) {
+
+        if (!blob) {
+          status.textContent = "Download failed. Please try again.";
+          return;
+        }
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "CHILL-MEME.png";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1000);
+
+        status.textContent = "Your CHILL meme has been downloaded! 🎉";
+
+      }, "image/png");
+
+    } catch (error) {
+      console.error(error);
+      status.textContent = "Something went wrong during download.";
+    }
+
+  });
+
+  console.log("CHILL Meme Studio successfully initialized! 🧊");
+
+});
