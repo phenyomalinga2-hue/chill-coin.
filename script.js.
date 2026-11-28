@@ -90,4 +90,6 @@ downloadButton.addEventListener("click", () => {
   link.href = canvas.toDataURL("image/png");
   link.click();
 });
-
+<script src="script.js"></script>
+</body>
+</html>
