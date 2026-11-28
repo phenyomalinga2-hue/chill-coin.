@@ -226,3 +226,56 @@ footer {
   }
   }
   
+
+.meme-section {
+  background: #eaf7ff;
+}
+
+.meme-editor {
+  max-width: 650px;
+  margin-top: 30px;
+  padding: 25px;
+  background: white;
+  border-radius: 22px;
+  box-shadow: 0 10px 35px #17354b15;
+}
+
+.meme-editor label {
+  display: block;
+  margin: 18px 0 8px;
+  font-weight: bold;
+}
+
+.meme-editor input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #b8d7e8;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+#meme-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 22px 0;
+  border-radius: 12px;
+  background: #dff4ff;
+}
+
+.meme-editor button {
+  cursor: pointer;
+  margin: 5px;
+  border: none;
+}
+
+.meme-editor button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#meme-status {
+  margin-top: 15px;
+  font-size: 13px;
+  }
+  
