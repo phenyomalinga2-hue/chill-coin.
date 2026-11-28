@@ -217,3 +217,78 @@ document.addEventListener("DOMContentLoaded", function () {
   console.log("CHILL Meme Studio successfully initialized! 🧊");
 
 });
+
+// CHILL MEME GALLERY
+
+const gallery = document.getElementById("meme-gallery");
+const createButton = document.getElementById("create-meme");
+const canvas = document.getElementById("meme-canvas");
+
+let savedMemes = JSON.parse(
+  localStorage.getItem("chillMemes") || "[]"
+);
+
+function displayMemes() {
+  gallery.innerHTML = "";
+
+  if (savedMemes.length === 0) {
+    gallery.innerHTML = "<p>No memes saved yet. Be the first!</p>";
+    return;
+  }
+
+  savedMemes.forEach((meme, index) => {
+    const card = document.createElement("div");
+    card.className = "gallery-card";
+
+    const image = document.createElement("img");
+    image.src = meme;
+    image.alt = "CHILL community meme";
+
+    const download = document.createElement("a");
+    download.href = meme;
+    download.download = "chill-meme.png";
+    download.textContent = "Download Meme";
+
+    const remove = document.createElement("button");
+    remove.textContent = "Delete";
+    remove.onclick = () => {
+      savedMemes.splice(index, 1);
+      localStorage.setItem("chillMemes", JSON.stringify(savedMemes));
+      displayMemes();
+    };
+
+    card.appendChild(image);
+    card.appendChild(download);
+    card.appendChild(document.createElement("br"));
+    card.appendChild(remove);
+
+    gallery.appendChild(card);
+  });
+}
+
+const saveButton = document.createElement("button");
+saveButton.textContent = "❤️ Save to Gallery";
+saveButton.type = "button";
+saveButton.onclick = () => {
+  if (!canvas || canvas.width === 0 || canvas.height === 0) {
+    alert("Create a meme first!");
+    return;
+  }
+
+  savedMemes.push(canvas.toDataURL("image/png"));
+
+  try {
+    localStorage.setItem("chillMemes", JSON.stringify(savedMemes));
+    displayMemes();
+    alert("Your meme has been saved! 😎");
+  } catch (error) {
+    savedMemes.pop();
+    alert("Gallery storage is full. Delete some memes and try again.");
+  }
+};
+
+if (createButton && gallery) {
+  createButton.insertAdjacentElement("afterend", saveButton);
+  displayMemes();
+                          }
+                     
