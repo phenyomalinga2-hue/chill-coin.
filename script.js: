@@ -1,0 +1,6 @@
+
+console.log("Welcome to CHILL! 🧊");
+
+document.addEventListener("DOMContentLoaded", () => {
+  console.log("CHILL website successfully loaded.");
+});
