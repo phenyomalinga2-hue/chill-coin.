@@ -79,6 +79,35 @@
     </div>
   </section>
 
+<section id="meme-studio" class="section meme-section">
+  <span class="tag">CHILL CREATIVE LAB</span>
+  <h2>Make something hilarious. 😂</h2>
+  <p>Welcome to the CHILL Meme Studio. Create your own memes and share the laughs.</p>
+
+  <div class="meme-editor">
+    <label for="meme-upload">Upload your image</label>
+    <input type="file" id="meme-upload" accept="image/*">
+
+    <label for="top-text">Top caption</label>
+    <input type="text" id="top-text" placeholder="WHEN LIFE GETS TOO MUCH...">
+
+    <label for="bottom-text">Bottom caption</label>
+    <input type="text" id="bottom-text" placeholder="JUST CHILL 😎">
+
+    <canvas id="meme-canvas" width="800" height="600"></canvas>
+
+    <button id="create-meme" class="primary-btn" type="button">
+      Create my meme 😂
+    </button>
+
+    <button id="download-meme" class="secondary-btn" type="button" disabled>
+      Download meme
+    </button>
+
+    <p id="meme-status" aria-live="polite">Upload an image to get started.</p>
+  </div>
+      </section>
+  
   <section id="tokenomics" class="section">
     <span class="tag">03 / TOKENOMICS</span>
     <h2>CHILL token information.</h2>
