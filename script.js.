@@ -1,6 +1,93 @@
 
-console.log("Welcome to CHILL! 🧊");
+const upload = document.getElementById("meme-upload");
+const topText = document.getElementById("top-text");
+const bottomText = document.getElementById("bottom-text");
+const canvas = document.getElementById("meme-canvas");
+const ctx = canvas.getContext("2d");
+const createButton = document.getElementById("create-meme");
+const downloadButton = document.getElementById("download-meme");
+const status = document.getElementById("meme-status");
 
-document.addEventListener("DOMContentLoaded", () => {
-  console.log("CHILL website successfully loaded.");
+let memeImage = null;
+
+function drawMeme() {
+  if (!memeImage) {
+    status.textContent = "Please upload an image first.";
+    return;
+  }
+
+  const width = 800;
+  const height = 600;
+
+  canvas.width = width;
+  canvas.height = height;
+
+  ctx.drawImage(memeImage, 0, 0, width, height);
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "white";
+  ctx.strokeStyle = "black";
+  ctx.lineWidth = 7;
+  ctx.lineJoin = "round";
+  ctx.font = "bold 48px Arial";
+
+  const drawCaption = (text, y) => {
+    if (!text.trim()) return;
+
+    ctx.strokeText(text.toUpperCase(), width / 2, y);
+    ctx.fillText(text.toUpperCase(), width / 2, y);
+  };
+
+  drawCaption(topText.value, 65);
+  drawCaption(bottomText.value, height - 35);
+
+  downloadButton.disabled = false;
+  status.textContent = "Your CHILL meme is ready! 😎";
+}
+
+upload.addEventListener("change", () => {
+  const file = upload.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    status.textContent = "Please choose an image file.";
+    return;
+  }
+
+  if (file.size > 8 * 1024 * 1024) {
+    status.textContent = "Please choose an image smaller than 8 MB.";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    const image = new Image();
+
+    image.onload = () => {
+      memeImage = image;
+      drawMeme();
+    };
+
+    image.onerror = () => {
+      status.textContent = "Unable to load that image.";
+    };
+
+    image.src = reader.result;
+  };
+
+  reader.readAsDataURL(file);
 });
+
+createButton.addEventListener("click", drawMeme);
+
+downloadButton.addEventListener("click", () => {
+  if (!memeImage) return;
+
+  const link = document.createElement("a");
+  link.download = "CHILL-meme.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+});
+
