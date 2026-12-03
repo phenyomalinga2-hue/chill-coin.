@@ -292,3 +292,64 @@ if (createButton && gallery) {
   displayMemes();
                           }
                      
+
+// CHILL COMMUNITY VOTING SYSTEM
+
+const voteButton = document.getElementById("submit-vote");
+const voteMessage = document.getElementById("vote-message");
+
+let chillVotes = JSON.parse(
+  localStorage.getItem("chillVotes") || "{}"
+);
+
+function updateVoteResults() {
+  let results = "<h3>📊 Current Results</h3>";
+
+  const options = [
+    "Meme Studio",
+    "Capybara NFTs",
+    "Community Games"
+  ];
+
+  options.forEach(option => {
+    const count = chillVotes[option] || 0;
+    results += `<p>${option}: ${count} votes</p>`;
+  });
+
+  voteMessage.innerHTML = results;
+}
+
+if (voteButton && voteMessage) {
+  updateVoteResults();
+
+  voteButton.addEventListener("click", () => {
+    const selected = document.querySelector(
+      'input[name="chill-vote"]:checked'
+    );
+
+    if (!selected) {
+      alert("Choose an option first!");
+      return;
+    }
+
+    if (localStorage.getItem("chillHasVoted")) {
+      alert("You've already voted on this browser!");
+      return;
+    }
+
+    chillVotes[selected.value] =
+      (chillVotes[selected.value] || 0) + 1;
+
+    localStorage.setItem(
+      "chillVotes",
+      JSON.stringify(chillVotes)
+    );
+
+    localStorage.setItem("chillHasVoted", "true");
+
+    updateVoteResults();
+
+    alert("Your vote has been counted! 🦫");
+  });
+    }
+                  
