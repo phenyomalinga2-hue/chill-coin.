@@ -173,6 +173,39 @@ body {
   line-height: 1.6;
 }
 
+#chill-rewards .gallery-card {
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+#reward-points {
+  color: #ffc857;
+  font-size: 32px;
+}
+
+#complete-challenge {
+  background: #ffc857;
+  color: #17213a;
+  font-weight: bold;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#reward-badges {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.reward-badge {
+  background: #263b65;
+  padding: 10px;
+  border-radius: 10px;
+}
+
 .roadmap {
   line-height: 3;
   font-weight: bold;
