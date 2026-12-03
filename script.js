@@ -292,7 +292,6 @@ if (createButton && gallery) {
   displayMemes();
                           }
                      
-
 // CHILL COMMUNITY VOTING SYSTEM
 
 const voteButton = document.getElementById("submit-vote");
