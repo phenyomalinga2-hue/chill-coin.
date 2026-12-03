@@ -446,3 +446,63 @@ if (joinButton && pointButton) {
   showLeaderboard();
       }
       
+// CHILL PROFILE SYSTEM
+
+const profileAvatar = document.getElementById("profile-avatar");
+const saveProfileButton = document.getElementById("save-profile");
+
+const avatarDisplay = document.getElementById("profile-avatar-display");
+const nameDisplay = document.getElementById("profile-name-display");
+const pointsDisplay = document.getElementById("profile-points-display");
+const rankDisplay = document.getElementById("profile-rank-display");
+const profileMessage = document.getElementById("profile-message");
+
+function updateChillProfile() {
+  if (!avatarDisplay) return;
+
+  const username = localStorage.getItem("chillPlayer");
+  const avatar = localStorage.getItem("chillAvatar") || "🦫";
+
+  const players = JSON.parse(
+    localStorage.getItem("chillLeaderboard") || "[]"
+  );
+
+  const sortedPlayers = [...players].sort(
+    (a, b) => b.points - a.points
+  );
+
+  const playerIndex = sortedPlayers.findIndex(
+    player => player.name === username
+  );
+
+  const player = sortedPlayers[playerIndex];
+
+  avatarDisplay.textContent = avatar;
+  nameDisplay.textContent = username || "Guest";
+  pointsDisplay.textContent =
+    `⭐ ${player ? player.points : 0} CHILL points`;
+
+  rankDisplay.textContent = player
+    ? `🏆 Rank: #${playerIndex + 1}`
+    : "🏆 Rank: Not ranked";
+}
+
+if (saveProfileButton) {
+  saveProfileButton.addEventListener("click", () => {
+    if (!localStorage.getItem("chillPlayer")) {
+      profileMessage.textContent =
+        "Join the leaderboard first to create your profile!";
+      return;
+    }
+
+    localStorage.setItem(
+      "chillAvatar",
+      profileAvatar.value
+    );
+
+    profileMessage.textContent = "Profile saved! 😎";
+    updateChillProfile();
+  });
+
+  updateChillProfile();
+}
