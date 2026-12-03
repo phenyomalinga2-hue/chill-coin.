@@ -506,3 +506,66 @@ if (saveProfileButton) {
 
   updateChillProfile();
 }
+
+// CHILL REWARDS SYSTEM
+
+const rewardPoints = document.getElementById("reward-points");
+const challengeButton = document.getElementById("complete-challenge");
+const rewardMessage = document.getElementById("reward-message");
+const rewardBadges = document.getElementById("reward-badges");
+
+let rewards = JSON.parse(
+  localStorage.getItem("chillRewards") || '{"points":0,"days":0,"lastClaim":""}'
+);
+
+function displayRewards() {
+  if (!rewardPoints) return;
+
+  rewardPoints.textContent = rewards.points + " points";
+
+  const badges = [];
+
+  if (rewards.points >= 10) badges.push("🌱 Chill Starter");
+  if (rewards.points >= 50) badges.push("😎 Chill Master");
+  if (rewards.points >= 100) badges.push("🦫 Capybara Legend");
+
+  rewardBadges.innerHTML = badges.length
+    ? badges.map(badge =>
+        `<span class="reward-badge">${badge}</span>`
+      ).join("")
+    : "No badges earned yet.";
+}
+
+if (challengeButton) {
+  displayRewards();
+
+  challengeButton.addEventListener("click", () => {
+    if (!localStorage.getItem("chillPlayer")) {
+      rewardMessage.textContent =
+        "Join the leaderboard first!";
+      return;
+    }
+
+    const today = new Date().toLocaleDateString();
+
+    if (rewards.lastClaim === today) {
+      rewardMessage.textContent =
+        "You've already completed today's challenge!";
+      return;
+    }
+
+    rewards.points += 10;
+    rewards.days++;
+    rewards.lastClaim = today;
+
+    localStorage.setItem(
+      "chillRewards",
+      JSON.stringify(rewards)
+    );
+
+    displayRewards();
+
+    rewardMessage.textContent =
+      "Amazing! You earned 10 CHILL points! 🎉";
+  });
+}
