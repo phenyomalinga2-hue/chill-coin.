@@ -342,3 +342,35 @@ footer {
   background: #263b65;
   border-radius: 8px;
   }
+
+#profile-avatar {
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 17px;
+}
+
+#profile-card {
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: 15px;
+  background: #263b65;
+}
+
+#profile-avatar-display {
+  font-size: 65px;
+}
+
+#profile-card h3 {
+  font-size: 23px;
+}
+
+#profile-card p {
+  font-size: 17px;
+}
+
+#save-profile {
+  background: #f5a623;
+  color: #111;
+  font-weight: bold;
+  }
+  
