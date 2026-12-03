@@ -311,3 +311,34 @@ footer {
   border-radius: 8px;
   cursor: pointer;
 }
+
+#leaderboard input {
+  width: 85%;
+  max-width: 300px;
+  padding: 12px;
+  margin: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+#leaderboard button {
+  padding: 12px 18px;
+  margin: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#leaderboard-results {
+  text-align: left;
+  margin: 20px auto;
+  max-width: 350px;
+}
+
+.leaderboard-player {
+  padding: 12px;
+  margin: 8px 0;
+  background: #263b65;
+  border-radius: 8px;
+  }
