@@ -352,3 +352,97 @@ if (voteButton && voteMessage) {
   });
     }
                   
+// CHILL LEADERBOARD
+
+let chillPlayers = JSON.parse(
+  localStorage.getItem("chillLeaderboard") || "[]"
+);
+
+let currentPlayer = localStorage.getItem("chillPlayer");
+
+const playerName = document.getElementById("player-name");
+const joinButton = document.getElementById("join-leaderboard");
+const pointButton = document.getElementById("earn-point");
+const results = document.getElementById("leaderboard-results");
+const message = document.getElementById("leaderboard-message");
+
+function saveLeaderboard() {
+  localStorage.setItem(
+    "chillLeaderboard",
+    JSON.stringify(chillPlayers)
+  );
+}
+
+function showLeaderboard() {
+  if (!results) return;
+
+  chillPlayers.sort((a, b) => b.points - a.points);
+
+  results.innerHTML = "";
+
+  if (chillPlayers.length === 0) {
+    results.innerHTML = "<p>No players yet. Be the first!</p>";
+    return;
+  }
+
+  chillPlayers.forEach((player, index) => {
+    const item = document.createElement("div");
+    item.className = "leaderboard-player";
+
+    item.textContent =
+      `${index + 1}. ${player.name} — ${player.points} points`;
+
+    results.appendChild(item);
+  });
+}
+
+if (joinButton && pointButton) {
+  joinButton.onclick = () => {
+    const name = playerName.value.trim();
+
+    if (!name) {
+      message.textContent = "Enter a username first!";
+      return;
+    }
+
+    if (currentPlayer) {
+      message.textContent = "You have already joined!";
+      return;
+    }
+
+    currentPlayer = name;
+
+    chillPlayers.push({
+      name: currentPlayer,
+      points: 0
+    });
+
+    localStorage.setItem("chillPlayer", currentPlayer);
+    saveLeaderboard();
+    showLeaderboard();
+
+    message.textContent = "Welcome to CHILL! 🦫";
+    playerName.value = "";
+  };
+
+  pointButton.onclick = () => {
+    if (!currentPlayer) {
+      message.textContent = "Join the leaderboard first!";
+      return;
+    }
+
+    const player = chillPlayers.find(
+      p => p.name === currentPlayer
+    );
+
+    if (player) {
+      player.points++;
+      saveLeaderboard();
+      showLeaderboard();
+      message.textContent = "+1 CHILL point! ⭐";
+    }
+  };
+
+  showLeaderboard();
+      }
+      
